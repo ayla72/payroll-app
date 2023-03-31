@@ -5,8 +5,6 @@ Rails.application.routes.draw do
       # provide the routes for the API here
       get '/employees', to: 'employees#index', as: :employees
       get '/shifts/:id', to: 'shifts#show', defaults: { format: 'json' }, as: :shift
-      get 'stores', to: 'stores#index'
-      get 'stores/:id', to: 'stores#show'
       get '/stores/:id/upcoming', to: 'stores#upcoming', as: :upcoming_shifts
     end
   end
