@@ -1,6 +1,6 @@
 class ShiftSerializer
     include FastJsonapi::ObjectSerializer
-    
+
     attribute :store do |object|
         ShiftStoreSerializer.new(object.store)
     end
@@ -12,11 +12,11 @@ class ShiftSerializer
     attribute :date
 
     attribute :start_time do |object|
-        object.star_time.strftime("%H:%H")
+        object.start_time.strftime("%H:%M")
     end
 
     attribute :end_time do |object|
-        object.end_time.strftime("%H:%H")
+        object.end_time.strftime("%H:%M")
     end
 
     attribute :duration do |object|

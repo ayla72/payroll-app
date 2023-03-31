@@ -2,14 +2,14 @@ class ShiftUShiftSerializer
     include FastJsonapi::ObjectSerializer
     set_type :shift
     attribute :employee do |object|
-        ShiftEmployeeSerializer.new(obejct.employee)
+        ShiftEmployeeSerializer.new(object.employee)
     end
     attribute :date
     attribute :start_time do |object|
-        object.star_time.strftime("%H:%H")
+        object.start_time.strftime("%H:%M")
     end
 
     attribute :end_time do |object|
-        object.end_time.strftime("%H:%H")
+        object.end_time.strftime("%H:%M")
     end
 end

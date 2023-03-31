@@ -16,7 +16,7 @@ class StoreSerializer
 
     attribute :list_current_employees do |object|
         elist=[]
-        object.assignments.current.uniq.each do |employee|
+        object.assignments.current.uniq.each do |assignment|
             elist<<assignment.employee.name
         end
         elist

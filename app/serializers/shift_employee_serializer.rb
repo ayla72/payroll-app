@@ -5,7 +5,7 @@ class ShiftEmployeeSerializer
         object.name
     end
 
-    attrbute :role do |object|
+    attribute :role do |object|
         object.role.capitalize
     end
 

@@ -10,7 +10,7 @@ class EmployeeSerializer
 
     attribute :age
 
-    attrbute :role do |object|
+    attribute :role do |object|
         object.role.capitalize
     end
 
@@ -19,7 +19,7 @@ class EmployeeSerializer
     end
 
     attribute :recent_shifts do |object|
-        object.shifts.finished.for_past_days(7) do |object|
+        object.shifts.finished.for_past_days(7).map do |shift|
             EmployeeShiftSerializer.new(shift)
         end
     end
