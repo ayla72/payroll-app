@@ -55,9 +55,9 @@ module Api::V1
         @store = Store.find(params[:id])
       end
 
-      # Only allow a trusted parameter "white list" through.
-      def store_params
-        params.permit(:name, :street, :city, :state, :zip, :phone, :active)
-      end
+      # # Only allow a trusted parameter "white list" through.
+      # def store_params
+      #   params.permit(:name, :street, :city, :state, :zip, :phone, :active)
+      # end
   end
 end

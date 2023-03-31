@@ -8,14 +8,14 @@ module Api::V1
     def index
       @shifts = Shift.all
 
-      render json: @shifts
-          #render json: ShiftSerializer.new(@shifts)
+      #render json: @shifts
+      render json: ShiftSerializer.new(@shifts)
     end
 
     # GET /shifts/1
     def show
-      render json: @shift
-          #render json: ShiftSerializer.new(@shift)
+      #render json: @shift
+      render json: ShiftSerializer.new(@shift)
     end
 
     private
@@ -24,9 +24,9 @@ module Api::V1
       @shift = Shift.find(params[:id])
     end
 
-        # Only allow a trusted parameter "white list" through.
-    def shift_params
-    params.permit(:assignment_id, :date, :start_time, :end_time, :notes, :status)
-    end
+    #     # Only allow a trusted parameter "white list" through.
+    # def shift_params
+    # params.permit(:assignment_id, :date, :start_time, :end_time, :notes, :status)
+    # end
   end
 end
