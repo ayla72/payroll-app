@@ -11,6 +11,6 @@ class EmployeeAssignmentSerializer
     end
 
     attribute :as_of do |object|
-        object.start_date.strftime("%B %b,%Y")
+        object.start_date.strftime("%B %d,%Y")
     end
 end
