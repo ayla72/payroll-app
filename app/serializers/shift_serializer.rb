@@ -27,7 +27,7 @@ class ShiftSerializer
         object.report_completed?
     end
 
-    attribute :job_worked do |object|
+    attribute :jobs_worked do |object|
         object.jobs.alphabetical.map do |job|
             job.name
         end
