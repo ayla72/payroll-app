@@ -1,0 +1,13 @@
+<div class="card">
+  <div class="card-content">
+    <h5><%= best_in_place @assignment, :store_id, as: :input %>
+        <%= best_in_place @assignment, :employee_id, as: :input %></h5><br />
+
+    <b>start_date:&nbsp;&nbsp;</b><br>
+      <%= best_in_place @assignment, :start_date, as: :input %><br /><br />
+
+    <b>end_date:&nbsp;&nbsp;</b><br>
+      <%= best_in_place @assignment, :end_date, as: :input %><br /><br />
+
+  </div>
+</div>
