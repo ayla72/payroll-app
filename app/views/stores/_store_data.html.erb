@@ -1,0 +1,21 @@
+<div class="card">
+  <div class="card-content">
+    <h5><%= best_in_place @store, :name, as: :input %>
+
+    <b>Street:&nbsp;&nbsp;</b><br>
+      <%= best_in_place @store, :street, as: :input %><br /><br />
+
+    <b>City:&nbsp;&nbsp;</b><br>
+      <%= best_in_place @store, :city, as: :input %><br /><br />
+
+    <b>Zip:&nbsp;&nbsp;</b><br>
+      <%= best_in_place @store, :zip, as: :input %><br /><br />
+
+    <b>Phone:&nbsp;&nbsp;</b><br>
+      <%= best_in_place @store, :phone, as: :input, display_with: :number_to_phone %><br /><br />
+
+    <b>Active?&nbsp;&nbsp;</b>
+      <%= @store.active ? "Yes" : "No" %>
+      <br>
+  </div>
+</div>

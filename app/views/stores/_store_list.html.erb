@@ -1,0 +1,27 @@
+<h4>Store</h4>
+
+<table class="striped highlight">
+  <thead>
+    <th>Name</th>
+    <th>street</th>
+    <th class="align_center">city</th>
+    <th class="align_center">zip</th>
+    <th class="align_center">phone</th>
+    <th class="align_center">Active?</th>
+  </thead>
+  <% for store in @stores %>
+    <tr class="<%= cycle('dg_list_line_odd', 'dg_list_line_even') %>">
+      <td><%= store.name %></td>
+      <td><%= store.street %></td>
+      <td class="align_center"><%= store.city%></td>
+      <td class="align_center"><%= store.phone%></td>
+      <td class="align_center"><%= store.active ? "Yes" : "No" %></td>
+    </tr>
+  <% end %>
+</table>
+<p class="supertiny"></p>
+<br />
+<%= will_paginate @stores, previous_label: "Previous&nbsp;", next_label: "&nbsp;Next" %>
+<p class="supertiny"></p>
+<br />
+<%= render :partial => "partials/add_new_object", locals: {model_name: 'store'} %>

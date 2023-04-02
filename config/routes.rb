@@ -10,8 +10,8 @@ Rails.application.routes.draw do
   end
   resources :assignments
   resources :employees
-  resources :stores
   resources :sessions
+  resources :stores, except: [:destroy]
   get 'home', to: 'home#index', as: :home
   get 'home/about', to: 'home#about', as: :about
   get 'home/contact', to: 'home#contact', as: :contact
@@ -22,6 +22,8 @@ Rails.application.routes.draw do
   get 'employee/edit', to: 'employees#edit', as: :edit_current_employee
   get 'login', to: 'sessions#new', as: :login
   get 'logout', to: 'sessions#destroy', as: :logout
+
+
 
   # Routes for regular HTML views go here...
 
