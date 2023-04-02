@@ -1,0 +1,15 @@
+<div class="card">
+  <div class="card-content">
+    <span class="card-title"><%= @employee.first_name %>'s Assignment</span>
+    <% if @employee.current_assignment.nil? %>
+      <p>No assignment at this time</p>
+    <% else %>
+      <table class="striped highlight">
+        <thead>
+          <th>Store</th>
+          <th>Assignment</th>
+        </thead>
+      </table>
+    <% end %>
+  </div>
+</div>

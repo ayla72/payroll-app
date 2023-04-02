@@ -46,6 +46,7 @@ gem 'bootsnap', require: false
 
 # For serializing models to json for the API
 gem 'fast_jsonapi', '1.5'
+gem "best_in_place", git: "https://github.com/mmotherwell/best_in_place"
 
 # Other gems
 gem 'validates_timeliness', '~> 7.0.0.beta1'

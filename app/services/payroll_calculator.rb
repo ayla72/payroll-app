@@ -1,7 +1,7 @@
 class PayrollCalculator
   # Any payroll calculation is always for a date range, whether
-  # it's past two weeks or just start and ending on today. 
-  # Therefore, always initialize a calculator object with an 
+  # it's past two weeks or just start and ending on today.
+  # Therefore, always initialize a calculator object with an
   # appropriate date range object.
   def initialize(date_range)
     @date_range = date_range
@@ -16,7 +16,7 @@ class PayrollCalculator
   def create_payrolls_for(store)
     reset_payrolls_hash
     all_shifts = Shift.for_store(store).for_dates(date_range).by_employee
-    all_shifts.each do |shift|
+    all_shifts. do |shift|
       add_to_payrolls(shift)
     end
     # return an array of payroll objects, one for each employee

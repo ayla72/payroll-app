@@ -1,0 +1,32 @@
+<h4>Employee</h4>
+
+<table class="striped highlight">
+  <thead>
+    <th>Name</th>
+    <th>Username</th>
+    <th class="align_center">Role</th>
+    <th class="align_center">Active?</th>
+    <th class="align_center">Options</th>
+  </thead>
+  <% for employee in @employees %>
+    <tr class="<%= cycle('dg_list_line_odd', 'dg_list_line_even') %>">
+      <td><%= employee.name %></td>
+      <td><%= employee.username %></td>
+      <td class="align_center"><%= employee.role %></td>
+      <td class="align_center"><%= employee.active ? "Yes" : "No" %></td>
+      <td class="align_center">
+        <% if can? :edit, employee%>
+          <%= link_to edit_employee_path(employee) do %>
+            <i class="material-icons">edit</i>
+          <% end %>
+        <% end %>
+      </td>
+    </tr>
+  <% end %>
+</table>
+<p class="supertiny"></p>
+<br />
+<%= will_paginate @employees, previous_label: "Previous&nbsp;", next_label: "&nbsp;Next" %>
+<p class="supertiny"></p>
+<br />
+<%= render :partial => "partials/add_new_object", locals: {model_name: 'employee'} %>
