@@ -11,11 +11,4 @@ class HomeController < ApplicationController
     def privacy
     end
 
-    def search
-      redirect_back(fallback_location: home_path) if params[:query].blank?
-      @query = params[:query]
-    #   @employees = Employee.search(@query)
-    #   @stores = Store.search(@query)
-    #   @total_hits = @employee.size + @store.size
-    end
   end

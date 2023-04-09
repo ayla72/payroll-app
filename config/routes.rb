@@ -13,6 +13,7 @@ Rails.application.routes.draw do
   resources :sessions
   resources :stores, except: [:destroy]
   resources :pay_grades, except: [:destroy]
+  resources :jobs, except:[:show]
   get 'home', to: 'home#index', as: :home
   get 'home/about', to: 'home#about', as: :about
   get 'home/contact', to: 'home#contact', as: :contact
