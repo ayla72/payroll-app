@@ -12,6 +12,7 @@ Rails.application.routes.draw do
   resources :employees
   resources :sessions
   resources :stores, except: [:destroy]
+  resources :pay_grades, except: [:destroy]
   get 'home', to: 'home#index', as: :home
   get 'home/about', to: 'home#about', as: :about
   get 'home/contact', to: 'home#contact', as: :contact
@@ -22,6 +23,12 @@ Rails.application.routes.draw do
   get 'employee/edit', to: 'employees#edit', as: :edit_current_employee
   get 'login', to: 'sessions#new', as: :login
   get 'logout', to: 'sessions#destroy', as: :logout
+
+  # get 'pay_grades/new', to: 'pay_grades#new', as: :new_pay_grade
+  # get 'pay_grade_rates/new', to: 'pay_grade_rates#new', as: :new_pay_grade_rate
+  # get 'pay_grade_rates/edit', to: 'pay_grade_rates#edit', as: :edit_pay_grade_rates
+  # get 'pay_grades', to: 'pay_grades#create', as: :pay_grades
+  # get 'pay_grade_rates', to: 'pay_grade_rates#create', as: :pay_grade_rates
 
 
 

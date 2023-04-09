@@ -1,0 +1,20 @@
+<h4>Pay Grade</h4>
+
+<table class="striped highlight">
+  <thead>
+    <th>Level</th>
+    <th>Active?</th>
+  </thead>
+  <% for pay_grade in @pay_grades %>
+    <tr class="<%= cycle('dg_list_line_odd', 'dg_list_line_even') %>">
+      <td><%= pay_grade.level %></td>
+      <td><%= pay_grade.active ? "Yes" : "No" %></td>
+    </tr>
+  <% end %>
+</table>
+<p class="supertiny"></p>
+<br />
+<%= will_paginate @pay_grades, previous_label: "Previous&nbsp;", next_label: "&nbsp;Next" %>
+<p class="supertiny"></p>
+<br />
+<%= render :partial => "partials/add_new_object", locals: {model_name: 'pay_grade'} %>

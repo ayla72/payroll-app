@@ -1,0 +1,8 @@
+<div class="card">
+  <div class="card-content">
+    <h5><%= best_in_place @pay_grade, :level, as: :input %>
+    <b>Active?&nbsp;&nbsp;</b>
+      <%= @pay_grade.active ? "Yes" : "No" %>
+      <br>
+  </div>
+</div>
