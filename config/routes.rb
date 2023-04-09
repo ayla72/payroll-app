@@ -25,11 +25,8 @@ Rails.application.routes.draw do
   get 'login', to: 'sessions#new', as: :login
   get 'logout', to: 'sessions#destroy', as: :logout
 
-  # get 'pay_grades/new', to: 'pay_grades#new', as: :new_pay_grade
-  # get 'pay_grade_rates/new', to: 'pay_grade_rates#new', as: :new_pay_grade_rate
-  # get 'pay_grade_rates/edit', to: 'pay_grade_rates#edit', as: :edit_pay_grade_rates
-  # get 'pay_grades', to: 'pay_grades#create', as: :pay_grades
-  # get 'pay_grade_rates', to: 'pay_grade_rates#create', as: :pay_grade_rates
+  get 'pay_grade_rates/new', to: 'pay_grade_rates#new', as: :new_pay_grade_rate
+  post 'pay_grade_rates', to: 'pay_grade_rates#create', as: :pay_grade_rates
 
 
 
