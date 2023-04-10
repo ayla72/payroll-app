@@ -1,14 +1,24 @@
 <div class="card">
   <div class="card-content">
-    <span class="card-title">Current Assignment</span>
+    <span class="card-title">Current Assignments</span>
     <% if Assignment.current.empty? %>
       <p>No assignment at this time</p>
     <% else %>
       <table class="striped highlight">
         <thead>
           <th>Store</th>
-          <th>Assignment</th>
+          <th>Employee</th>
+          <th>Start Date</th>
+          <th>Pay Grade</th>
+          <th>Shift Count</th>
         </thead>
+        <% for assignment in Assignment.current %>
+        <td><%= assignment.store.name%></td>
+        <td><%= assignment.employee.proper_name%></td>
+        <td><%= assignment.start_date.strftime('%m/%d/%y')%></td>
+        <td><%= assignment.pay_grade.level%></td>
+        <td><%= Shift.for_employee(assignment.employee).size%></td>
+        <%end%>
       </table>
     <% end %>
   </div>

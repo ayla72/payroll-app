@@ -1,4 +1,4 @@
-<h4>Store</h4>
+<h4>Active Stores owned by Cafe23</h4>
 
 <table class="striped highlight">
   <thead>
@@ -6,16 +6,34 @@
     <th>street</th>
     <th class="align_center">city</th>
     <th class="align_center">zip</th>
-    <th class="align_center">phone</th>
-    <th class="align_center">Active?</th>
+    <th class="align_center">Phone</th>
+    <th class="align_center">Current Assignments</th>
   </thead>
-  <% for store in @stores %>
+  <% for store in @stores.active %>
     <tr class="<%= cycle('dg_list_line_odd', 'dg_list_line_even') %>">
       <td><%= store.name %></td>
       <td><%= store.street %></td>
       <td class="align_center"><%= store.city%></td>
-      <td class="align_center"><%= store.phone%></td>
-      <td class="align_center"><%= store.active ? "Yes" : "No" %></td>
+      <td class="align_center"><%= number_to_phone store.phone%></td>
+      <td class="align_center"><%= Assignment.for_store(store).size%></td>
+    </tr>
+  <% end %>
+</table>
+<h4>Inactive Stores</h4>
+<table class="striped highlight">
+  <thead>
+    <th>Name</th>
+    <th>street</th>
+    <th class="align_center">city</th>
+    <th class="align_center">zip</th>
+    <th class="align_center">Phone</th>
+  </thead>
+  <% for store in @stores.inactive %>
+    <tr class="<%= cycle('dg_list_line_odd', 'dg_list_line_even') %>">
+      <td><%= store.name %></td>
+      <td><%= store.street %></td>
+      <td class="align_center"><%= store.city%></td>
+      <td class="align_center"><%= number_to_phone store.phone%></td>
     </tr>
   <% end %>
 </table>

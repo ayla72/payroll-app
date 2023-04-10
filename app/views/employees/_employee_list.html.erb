@@ -1,26 +1,32 @@
-<h4>Employee</h4>
-
+<h4>Active Employees at Cafe23</h4>
 <table class="striped highlight">
   <thead>
     <th>Name</th>
-    <th>Username</th>
-    <th class="align_center">Role</th>
-    <th class="align_center">Active?</th>
-    <th class="align_center">Options</th>
+    <th class="align_center">Phone</th>
+    <th class="align_center">Current Assignments</th>
   </thead>
-  <% for employee in @employees %>
+  <% for employee in @employees.active %>
     <tr class="<%= cycle('dg_list_line_odd', 'dg_list_line_even') %>">
       <td><%= employee.name %></td>
-      <td><%= employee.username %></td>
-      <td class="align_center"><%= employee.role %></td>
-      <td class="align_center"><%= employee.active ? "Yes" : "No" %></td>
-      <td class="align_center">
-        <% if can? :edit, employee%>
-          <%= link_to edit_employee_path(employee) do %>
-            <i class="material-icons">edit</i>
-          <% end %>
-        <% end %>
-      </td>
+      <td class="align_center"><%= number_to_phone employee.phone %></td>
+      <% if employee.current_assignment.nil?%>
+      <td class="align_center">n/a</td>
+      <%else%>
+      <td class="align_center"><%= employee.current_assignment.store.name%></td>
+      <%end%>
+    </tr>
+  <% end %>
+</table>
+<h4>Inactive Employees</h4>
+<table class="striped highlight">
+  <thead>
+    <th>Name</th>
+    <th class="align_center">Phone</th>
+  </thead>
+  <% for employee in @employees.inactive %>
+    <tr class="<%= cycle('dg_list_line_odd', 'dg_list_line_even') %>">
+      <td><%= employee.name %></td>
+      <td class="align_center"><%= number_to_phone employee.phone %></td>
     </tr>
   <% end %>
 </table>

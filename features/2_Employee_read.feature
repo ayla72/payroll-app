@@ -5,7 +5,7 @@ Feature: Manage employees
 
   Background:
     Given a logged in admin
-  
+
   # READ METHODS
   Scenario: View all employees
     When I go to the employees page
@@ -28,4 +28,4 @@ Feature: Manage employees
     And I should not see "Created"
     And I should not see "created"
 
-  
+
