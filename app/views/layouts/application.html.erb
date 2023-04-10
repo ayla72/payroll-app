@@ -3,22 +3,33 @@
   <head>
     <title>Cafe23 Management System</title>
     <%= csrf_meta_tags %>
-    
+
     <%= stylesheet_link_tag 'application', media: 'all', 'data-turbolinks-track': 'reload' %>
     <%= stylesheet_link_tag "https://fonts.googleapis.com/icon?family=Material+Icons" %>
     <%= stylesheet_link_tag "https://fonts.googleapis.com/css?family=Bitter|Josefin+Sans|Nunito|Varela+Round" %>
   </head>
 
   <body>
-    <header>
+    <%= render :partial => "partials/topbar" %>
+    <% if logged_in? %>
+      <%= render :partial => "partials/nav" %>
+    <% else %>
+      <%= render :partial => "partials/nav_guest" %>
+    <% end %>
 
-    </header>
-    <main>
+    <div class="container">
+      <div class="row">
+        <div class="col s12">
+          <!-- Flash messages appear here -->
+          <%= render :partial => "partials/flash" %>
 
+          <!-- MAIN CONTENT OF TEMPLATE GOES HERE -->
           <%= yield %>
 
-    </main>
-    
-    <%= javascript_include_tag 'application', 'data-turbolinks-track': 'reload' %>   
+        </div>
+      </div>
+    </div>
+    <%= render :partial => "partials/footer" %>
+    <%= javascript_include_tag 'application', 'data-turbolinks-track': 'reload' %>
   </body>
 </html>

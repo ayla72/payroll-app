@@ -21,10 +21,9 @@ Rails.application.routes.draw do
   get 'home/about', to: 'home#about', as: :about
   get 'home/contact', to: 'home#contact', as: :contact
   get 'home/privacy', to: 'home#privacy', as: :privacy
-  get 'home/search', to: 'home#search', as: :search
 
   get 'employees/new', to: 'employees#new', as: :signup
-  get 'employee/edit', to: 'employees#edit', as: :edit_current_employee
+  get 'employee/edit', to: 'employees#edit', as: :edit_current_user
   get 'login', to: 'sessions#new', as: :login
   get 'logout', to: 'sessions#destroy', as: :logout
 
