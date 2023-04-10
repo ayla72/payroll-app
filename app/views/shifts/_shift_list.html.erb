@@ -1,0 +1,28 @@
+<h4>Shift</h4>
+
+<table class="striped highlight">
+  <thead>
+    <th>Assignment</th>
+    <th>Date</th>
+    <th class="align_center">start_time</th>
+    <th class="align_center">end_time</th>
+    <th class="align_center">notes</th>
+    <th class="align_center">status</th>
+  </thead>
+  <% for shift in @shifts %>
+    <tr class="<%= cycle('dg_list_line_odd', 'dg_list_line_even') %>">
+      <td><%= shift.assignment_id %></td>
+      <td><%= shift.date %></td>
+      <td class="align_center"><%= shift.start_time %></td>
+      <td class="align_center"><%= shift.end_time %></td>
+      <td class="align_center"><%= shift.notes %></td>
+      <td class="align_center"><%= shift.status %></td>
+    </tr>
+  <% end %>
+</table>
+<p class="supertiny"></p>
+<br />
+<%= will_paginate @shifts, previous_label: "Previous&nbsp;", next_label: "&nbsp;Next" %>
+<p class="supertiny"></p>
+<br />
+<%= render :partial => "partials/add_new_object", locals: {model_name: 'shift'} %>

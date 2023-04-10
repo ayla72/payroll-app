@@ -10,7 +10,7 @@ Feature: Authentication
     And I fill in "password" with "secret"
     And I press "Log In"
     Then I should see "Logged in!"
-		
+
   Scenario: Login failed
     Given an initial setup
     When I go to the login page
@@ -18,13 +18,13 @@ Feature: Authentication
     And I fill in "password" with "notsecret"
     And I press "Log In"
     Then I should see "Username and/or password is invalid"
-		
+
   Scenario: Logout
-    Given a logged in customer
+    Given a logged in admin
     When I go to the home page
     And I click on the link "Logout"
     Then I should see "Logged out!"
-	
+
 	Scenario: Admin navigation exists to link resources
 		Given a logged in admin
 	  When I go to the home page

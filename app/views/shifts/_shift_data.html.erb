@@ -1,0 +1,19 @@
+<div class="card">
+  <div class="card-content">
+    <h5><%= best_in_place @shift, :assignment_id, as: :input %>
+        <%= best_in_place @shift, :date, as: :input %></h5><br />
+
+    <b>start_time:&nbsp;&nbsp;</b><br>
+      <%= best_in_place @shift, :start_time, as: :input %><br /><br />
+
+    <b>end_time:&nbsp;&nbsp;</b><br>
+      <%= best_in_place @shift, :end_time, as: :input %><br /><br />
+
+    <b>notes:&nbsp;&nbsp;</b><br>
+      <%= best_in_place @shift, :notes, as: :input %><br /><br />
+
+    <b>status&nbsp;&nbsp;</b>
+      <%= best_in_place @shift, :status, as: :input %><br /><br />
+      <br>
+  </div>
+</div>

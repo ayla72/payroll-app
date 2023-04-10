@@ -1,10 +1,7 @@
-<%= f.input :first_name, label_html: { class: 'active' } %>
-<%= f.input :last_name, label_html: { class: 'active' } %>
-<%= f.input :username, label_html: { class: 'active' } %>
-<%= f.input :password, label_html: { class: 'active' } %>
-<%= f.input :password_confirmation, label_html: { class: 'active' } %>
-<% if current_user.manager_role? %>
-  <%= f.input :role, collection: Employee::ROLES, include_blank: true %>
-<% end %>
-<%= f.input :active %>
+<%= f.input :assignment_id, label_html: { class: 'active' } %>
+<%= f.input :date, label_html: { class: 'active' } %>
+<%= f.input :start_time, label_html: { class: 'active' } %>
+<%= f.input :end_time, label_html: { class: 'active' } %>
+<%= f.input :notes, label_html: { class: 'active' } %>
+<%= f.input :status, label_html: { class: 'active' } %>
 
