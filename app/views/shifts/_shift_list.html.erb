@@ -1,26 +1,35 @@
 <h4>Shift</h4>
-
+<%= render :partial => "partials/add_new_object", locals: {model_name: 'shift'} %>
 <table class="striped highlight">
   <thead>
+    <th>Shift ID</th>
     <th>Assignment</th>
     <th>Employee</th>
     <th>Job</th>
     <th>Date</th>
-    <th class="align_center">start_time</th>
-    <th class="align_center">end_time</th>
-    <th class="align_center">notes</th>
-    <th class="align_center">status</th>
-    <th>edit</th>
-    <th>edit shift job</th>
+    <th class="align_center">Start_time</th>
+    <th class="align_center">End_time</th>
+    <th class="align_center">Notes</th>
+    <th class="align_center">Status</th>
+    <th>Edit</th>
+    <th>Add shift job</th>
   </thead>
   <% for shift in @shifts %>
     <tr class="<%= cycle('dg_list_line_odd', 'dg_list_line_even') %>">
+      <td><%= shift.id %></td>
       <td><%= shift.assignment_id %></td>
       <td><%= shift.assignment.employee.name %></td>
-      <td><%= shift.jobs.name%></td>
+      <%if !shift.jobs.empty?%>
+        <td>
+        <% for job in shift.jobs%>
+        <%= job.name%>
+        <%end%></td>
+      <%else%>
+        <td>n/a</td>
+      <%end%>
       <td><%= shift.date %></td>
-      <td class="align_center"><%= shift.start_time %></td>
-      <td class="align_center"><%= shift.end_time %></td>
+      <td class="align_center"><%= shift.start_time.strftime("%H:%M") %></td>
+      <td class="align_center"><%= shift.end_time.strftime("%H:%M") %></td>
       <td class="align_center"><%= shift.notes %></td>
       <td class="align_center"><%= shift.status %></td>
       <td><% if can? :edit, shift%>
@@ -29,10 +38,11 @@
           <% end %>
         <% end %>
       </td>
-      <td>
-          <%= link_to shift_jobs_path do %>
+      <td><% if shift.finished?%>
+          <%= link_to new_shift_job_path(shift_id: shift.id) do %>
             <i class="material-icons">edit</i>
           <% end %>
+        <%end%>
       </td>
     </tr>
   <% end %>
@@ -42,4 +52,3 @@
 <%= will_paginate @shifts, previous_label: "Previous&nbsp;", next_label: "&nbsp;Next" %>
 <p class="supertiny"></p>
 <br />
-<%= render :partial => "partials/add_new_object", locals: {model_name: 'shift'} %>

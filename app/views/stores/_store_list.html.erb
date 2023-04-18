@@ -18,7 +18,7 @@
       <td class="align_center"><%= store.zip%></td>
       <td class="align_center"><%= number_to_phone store.phone%></td>
       <td class="align_center"><%= Assignment.for_store(store).size%></td>
-      <td><% if !@current_user.employee_role?%>
+      <td><% if can? :show, store%>
           <%= link_to store_form_path do %>
             <i class="material-icons">search</i>
           <% end %>
@@ -41,6 +41,7 @@
       <td><%= store.name %></td>
       <td><%= store.street %></td>
       <td class="align_center"><%= store.city%></td>
+      <td class="align_center"><%= store.zip%></td>
       <td class="align_center"><%= number_to_phone store.phone%></td>
     </tr>
   <% end %>
@@ -50,4 +51,6 @@
 <%= will_paginate @stores, previous_label: "Previous&nbsp;", next_label: "&nbsp;Next" %>
 <p class="supertiny"></p>
 <br />
+<%if current_user.admin_role?%>
 <%= render :partial => "partials/add_new_object", locals: {model_name: 'store'} %>
+<%end%>

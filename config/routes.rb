@@ -38,6 +38,7 @@ Rails.application.routes.draw do
   patch 'time_out', to: 'shifts#time_out'
 
   get 'shift_jobs/new', to: 'shift_jobs#new', as: :new_shift_job
+  get 'shift_jobs', to: 'shift_jobs#new', as: :add_job
   post 'shift_jobs', to: 'shift_jobs#create', as: :shift_jobs
 
 
@@ -47,6 +48,7 @@ Rails.application.routes.draw do
   get 'payrolls/store_payroll', to: 'payrolls#store_payroll', as: :store_payroll
   get 'payrolls/employee_form', to: 'payrolls#employee_form', as: :employee_form
   get 'payrolls/employee_payroll', to: 'payrolls#employee_payroll', as: :employee_payroll
+  post 'payrolls/employee_form', to: 'payrolls#employee_payroll'
   # Routes for regular HTML views go here...
 
 

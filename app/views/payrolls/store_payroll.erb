@@ -8,7 +8,7 @@
     </tr>
   </thead>
   <tbody>
-        <%if @store.employees.nil?%>
+        <%if @store.employees.nil? || @store_payroll.empty?%>
         <tr>
             <td>n/a</td>
         </tr>

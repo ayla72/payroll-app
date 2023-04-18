@@ -8,15 +8,17 @@
       <li><%= link_to 'Shifts', shifts_path %></li>
       <li><%= link_to 'Jobs', jobs_path %></li>
       <li><%= link_to 'Pay Grades', pay_grades_path %></li>
+       <li><%= link_to 'Edit Info', employee_info_path(current_user.id) %></li>
       <%end%>
       <% if current_user && current_user.manager_role? %>
       <li><%= link_to 'Stores', stores_path %></li>
       <li><%= link_to 'Employees', employees_path %></li>
       <li><%= link_to 'Assignments', assignments_path %></li>
       <li><%= link_to 'Shifts', shifts_path %></li>
-      <%else%>
-      <li><%= link_to 'Employees', employee_info_path(current_user.id) %></li>
-      <li><%= link_to 'Assignments', assignments_path %></li>
+       <li><%= link_to 'Edit Info', employee_info_path(current_user.id) %></li>
+      <%end%>
+      <% if current_user && current_user.employee_role? %>
+      <li><%= link_to 'Edit Info', employee_info_path(current_user.id) %></li>
       <li><%= link_to 'Upcoming Shifts', time_clock_path %>Upcoming Shifts</li>
       <% end %>
     </ul>

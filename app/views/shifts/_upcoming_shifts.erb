@@ -1,2 +1,88 @@
 <h4>Upcoming Shifts</h4>
+<table class="striped highlight">
+  <thead>
+    <th>Shift ID</th>
+    <th>Assignment</th>
+    <th>Employee</th>
+    <th>Job</th>
+    <th>Date</th>
+    <th class="align_center">Start_time</th>
+    <th class="align_center">End_time</th>
+    <th class="align_center">Notes</th>
+    <th class="align_center">Status</th>
+    <th>Edit</th>
+  </thead>
+  <% for shift in @shifts.upcoming %>
+    <tr class="<%= cycle('dg_list_line_odd', 'dg_list_line_even') %>">
+      <td><%= shift.id %></td>
+      <td><%= shift.assignment_id %></td>
+      <td><%= shift.assignment.employee.name %></td>
+      <%if !shift.jobs.empty?%>
+        <td>
+        <% for job in shift.jobs%>
+        <%= job.name%>
+        <%end%></td>
+      <%else%>
+        <td>n/a</td>
+      <%end%>
+      <td><%= shift.date %></td>
+      <td class="align_center"><%= shift.start_time.strftime("%H:%M") %></td>
+      <td class="align_center"><%= shift.end_time.strftime("%H:%M") %></td>
+      <td class="align_center"><%= shift.notes %></td>
+      <td class="align_center"><%= shift.status %></td>
+      <td><% if can? :edit, shift%>
+          <%= link_to edit_shift_path(shift) do %>
+            <i class="material-icons">edit</i>
+          <% end %>
+        <% end %>
+      </td>
+    </tr>
+  <% end %>
+</table>
 <h4>Completed Shifts</h4>
+<table class="striped highlight">
+  <thead>
+    <th>Shift ID</th>
+    <th>Assignment</th>
+    <th>Employee</th>
+    <th>Job</th>
+    <th>Date</th>
+    <th class="align_center">Start_time</th>
+    <th class="align_center">End_time</th>
+    <th class="align_center">Notes</th>
+    <th class="align_center">Status</th>
+    <th>Edit</th>
+    <th>Add shift job</th>
+  </thead>
+  <% for shift in @shifts.completed %>
+    <tr class="<%= cycle('dg_list_line_odd', 'dg_list_line_even') %>">
+      <td><%= shift.id %></td>
+      <td><%= shift.assignment_id %></td>
+      <td><%= shift.assignment.employee.name %></td>
+      <%if !shift.jobs.empty?%>
+        <td>
+        <% for job in shift.jobs%>
+        <%= job.name%>
+        <%end%></td>
+      <%else%>
+        <td>n/a</td>
+      <%end%>
+      <td><%= shift.date %></td>
+      <td class="align_center"><%= shift.start_time.strftime("%H:%M") %></td>
+      <td class="align_center"><%= shift.end_time.strftime("%H:%M") %></td>
+      <td class="align_center"><%= shift.notes %></td>
+      <td class="align_center"><%= shift.status %></td>
+      <td><% if can? :edit, shift%>
+          <%= link_to edit_shift_path(shift) do %>
+            <i class="material-icons">edit</i>
+          <% end %>
+        <% end %>
+      </td>
+      <td>
+          <%= link_to new_shift_job_path(shift_id: shift.id) do %>
+            <i class="material-icons">edit</i>
+          <% end %>
+      </td>
+    </tr>
+  <% end %>
+</table>

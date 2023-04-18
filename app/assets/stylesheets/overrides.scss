@@ -3,14 +3,14 @@ html {
   // font-family: 'Helvetica Neue', sans-serif;
   // font-family: 'Roboto', sans-serif;
   // font-family: 'Georgia', serif;// font-family: 'Nunito', sans-serif;
-  // font-family: 'Bitter', serif;
-  font-family: 'Josefin Sans', sans-serif;
+  font-family: 'Bitter', serif;
+  //font-family: 'Josefin Sans', sans-serif;
   // font-family: 'Varela Round', sans-serif;
 }
 
 /********** TOPBAR & NAV ********/
 #topbar {
-  background-color: #000000;
+  background-color: #b21f9fdf;
   padding-top: 5px;
   margin-bottom: 0px;
   color: #FFCB05;
@@ -21,7 +21,7 @@ html {
 }
 
 #nav {
-  background-color: #000;
+  background-color: #d264cc;
   height: 50px;
 }
 
@@ -55,7 +55,7 @@ html {
 /********** FOOTER ********/
 
 #footer {
-  background-color: #000000;
+  background-color: #b21f9fdf;
   padding-top: 10px;
   padding-bottom: 10px;
   margin-bottom: 0px;
@@ -78,7 +78,7 @@ table.striped > tbody > tr:nth-child(even) {
 }
 
 table.highlight > tbody > tr:hover {
-  background-color: #fff59d;
+  background-color: #ecb5ec;
 }
 
 td.align_right {
@@ -99,12 +99,12 @@ th.align_center {
 
 /********** BUTTONS ********/
 .btn {
-  background-color: #FFCB05;
+  background-color: #cc78c3;
   color: #000;
 }
 
 .btn:hover {
-  background-color: #ffff00;
+  background-color: #ff8fff;
   color: #000;
 }
 
@@ -243,7 +243,7 @@ li.address {
   transition: opacity 300ms ease-out;
   background-color: #008CBA;
   border-color: #0078a0;
-  color: #FFFFFF; } 
+  color: #FFFFFF; }
   .alert-box .close {
     right: 0.25rem;
     background: inherit;
