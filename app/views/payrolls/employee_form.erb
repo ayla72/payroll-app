@@ -1,0 +1,18 @@
+<%= form_with(model: @employee) do |form| %>
+    <div>All Field Must be Filled</div>
+    <div>
+    <%= form.label :employee_id %>
+    <%= form.collection_select :employee_id, Employee.all, :id, :name, { prompt: 'Select employee' }, { required: true } %>
+     </div>
+    <div class="form-group">
+    <%= form.label :start_date %>
+    <%= form.date_field :start_date, class: 'form-control', required: true %>
+  </div>
+  <div class="form-group">
+    <%= form.label :end_date %>
+    <%= form.date_field :end_date, class: 'form-control', required: true %>
+  </div>
+      <div class="row">
+          <%= form.submit "Generate Report", class: 'btn btn-primary' %>
+      </div>
+<% end %>

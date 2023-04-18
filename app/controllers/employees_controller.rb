@@ -6,6 +6,9 @@ class EmployeesController < ApplicationController
     authorize_resource
 
     def index
+        if @current_user.employee_role?
+            redirect_to employee_info_path
+        else
         @employees = Employee.all.paginate(page: params[:page]).per_page(15)
         if @current_user.manager_role?
             @active_employees = @current_user.current_assignment.store.employees.active
@@ -15,13 +18,13 @@ class EmployeesController < ApplicationController
             @inactive_employees = Employee.inactive
         end
     end
+    end
 
     def new
         @employee = Employee.new
     end
 
     def edit
-        @employee.employee! if current_user.employee_role?
     end
 
     def show
@@ -36,6 +39,7 @@ class EmployeesController < ApplicationController
           flash[:notice] = "Successfully added #{@employee.proper_name} as an employee."
           redirect_to @employee
         else
+            flash[:notice] = "creation failed."
             render action: 'new'
         end
       end

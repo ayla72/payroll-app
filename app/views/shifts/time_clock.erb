@@ -1,0 +1,37 @@
+<h4>Upcoming Shift</h4>
+<table class="striped highlight">
+  <thead>
+    <th>Assignment</th>
+    <th>Employee</th>
+    <th>Job</th>
+    <th>Date</th>
+    <th class="align_center">start_time</th>
+    <th class="align_center">end_time</th>
+    <th class="align_center">notes</th>
+    <th class="align_center">status</th>
+  </thead>
+    <tr class="<%= cycle('dg_list_line_odd', 'dg_list_line_even') %>">
+      <td><%= @shift_today.assignment_id %></td>
+      <td><%= @shift_today.assignment.employee.name %></td>
+      <td><%= @shift_today.jobs.name%></td>
+      <td><%= @shift_today.date %></td>
+      <td class="align_center"><%= @shift_today.start_time %></td>
+      <td class="align_center"><%= @shift_today.end_time %></td>
+      <td class="align_center"><%= @shift_today.notes %></td>
+      <td class="align_center"><%= @shift_today.status %></td>
+    </tr>
+</table>
+<div>
+    <p>Time In Here</p>
+    <%= link_to time_in_path do %>
+            <i class="material-icons">edit</i>
+    <% end %>
+</div>
+<div>
+    <p>Time Out Here</p>
+    <%= link_to time_out_path do %>
+            <i class="material-icons">edit</i>
+    <% end %>
+</div>
+<p class="supertiny"></p>
+<br />

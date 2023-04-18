@@ -33,6 +33,7 @@ class AssignmentsController < ApplicationController
         flash[:notice] = "Successfully added the assignment."
         redirect_to assignments_path
       else
+        flash[:notice] = "Assignment creation failed."
         render action: 'new'
       end
     end

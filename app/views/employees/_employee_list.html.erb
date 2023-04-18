@@ -4,6 +4,7 @@
     <th>Name</th>
     <th class="align_center">Phone</th>
     <th class="align_center">Current Assignments</th>
+    <th class="align_center">Payroll</th>
   </thead>
   <% for employee in @employees.active %>
     <tr class="<%= cycle('dg_list_line_odd', 'dg_list_line_even') %>">
@@ -14,6 +15,12 @@
       <%else%>
       <td class="align_center"><%= employee.current_assignment.store.name%></td>
       <%end%>
+      <td><% if @current_user.admin_role?%>
+          <%= link_to employee_form_path do %>
+            <i class="material-icons">search</i>
+          <% end %>
+        <% end %>
+      </td>
     </tr>
   <% end %>
 </table>

@@ -1,0 +1,44 @@
+<%if !@store.nil?%>
+<p>Payroll Report for <%= @store.name %> from <%= params[:start_date] %> to <%= params[:end_date] %></p>
+
+<table class="table">
+  <thead>
+    <tr>
+        <th>Store Payroll</th>
+    </tr>
+  </thead>
+  <tbody>
+        <%if @store.employees.nil?%>
+        <tr>
+            <td>n/a</td>
+        </tr>
+        <%else%>
+            <% for employee in @store_payroll%>
+            <td>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Employee Name</th>
+                            <th>SSN</th>
+                            <th>Current Pay Grade</th>
+                            <th>Current Pay Rate</th>
+                            <th>Money Earned</th>
+                            <th>Hours Worked</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <td><%= employee.employee_name %></td>
+                        <td><%= employee.ssn %></td>
+                        <td class="align_center"><%=employee.ssn%></td>
+                        <td class="align_center"><%=employee.pay_rate%></td>
+                        <td class="align_center"><%=employee.pay_earned%></td>
+                        <td class="align_center"><%=employee.hours%></td>
+                    </tbody>
+                </table>
+            </td>
+            </tr>
+            <%end%>
+        <%end%>
+  </tbody>
+</table>
+<%end%>

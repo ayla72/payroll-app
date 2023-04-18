@@ -1,6 +1,6 @@
 class PayrollsController < ApplicationController
     before_action :check_login
-    
+
     def store_form
       render :store_form
     end

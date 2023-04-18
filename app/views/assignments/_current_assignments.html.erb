@@ -12,12 +12,14 @@
           <th>Pay Grade</th>
           <th>Shift Count</th>
         </thead>
+        <tr class="<%= cycle('dg_list_line_odd', 'dg_list_line_even') %>">
         <% for assignment in Assignment.current %>
         <td><%= assignment.store.name%></td>
         <td><%= assignment.employee.proper_name%></td>
         <td><%= assignment.start_date.strftime('%m/%d/%y')%></td>
         <td><%= assignment.pay_grade.level%></td>
         <td><%= Shift.for_employee(assignment.employee).size%></td>
+        </tr>
         <%end%>
       </table>
     <% end %>

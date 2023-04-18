@@ -1,0 +1,30 @@
+<p>Payroll Report for <%= @employee.name %> from <%= params[:start_date] %> to <%= params[:end_date] %></p>
+
+<table class="table">
+  <thead>
+    <tr>
+        <th>SSN</th>
+        <th>Current Pay Grade</th>
+        <th>Current Pay Rate</th>
+        <th>Money Earned</th>
+        <th>Hours Worked</th>
+    </tr>
+  </thead>
+  <tbody>
+        <tr>
+            <% if @employee.shifts.for_dates(DateRange.new(params[:start_date].to_date, params[:end_date].to_date)).empty?%>
+            <td><%= @employee.ssn %></td>
+            <td class="align_center">n/a</td>
+            <td class="align_center">n/a</td>
+            <td class="align_center">n/a</td>
+            <td class="align_center">n/a</td>
+            <%else%>
+            <td><%= @employee.ssn %></td>
+            <td class="align_center"><%=@employee_payroll.pay_grade%></td>
+            <td class="align_center"><%=@employee_payroll.pay_rate%></td>
+            <td class="align_center"><%=@employee_payroll.pay_earned%></td>
+            <td class="align_center"><%=@employee_payroll.hours%></td>
+            <%end%>
+        </tr>
+  </tbody>
+</table>

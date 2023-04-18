@@ -1,7 +1,25 @@
-<%= f.input :assignment_id, label_html: { class: 'active' } %>
-<%= f.input :date, label_html: { class: 'active' } %>
-<%= f.input :start_time, label_html: { class: 'active' } %>
-<%= f.input :end_time, label_html: { class: 'active' } %>
+<div>
+    <%= f.label :assignment_id %>
+    <%if !@current_user.stores.first.nil?%>
+    <%= f.collection_select :assignment_id, Assignment.for_store(@current_user.stores.first), :id, :employee_id, { prompt: 'Select Employee ID' }, { required: true } %>
+    <%else%>
+    <%= f.input :assignment_id%>
+    <%end%>
+</div>
+<div>
+    <%= f.label :date%>
+    <%= f.date_field :date, label_html: { class: 'active' } %>
+</div>
+<div>
+    <%= f.label :start_time %>
+    <%= f.time_field :start_time, label_html: { class: 'active' } %>
+</div>
+<div>
+    <%= f.label :end_time %>
+    <%= f.time_field :end_time, label_html: { class: 'active' } %>
+</div>
 <%= f.input :notes, label_html: { class: 'active' } %>
-<%= f.input :status, label_html: { class: 'active' } %>
+<% if current_user.manager_role? %>
+    <%= f.input :status, collection: [['Pending', "pending"],['Started', "started"],['Finished', "finished"]], include_blank: true %>
+<% end %>
 

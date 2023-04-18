@@ -7,6 +7,7 @@ class ShiftsController < ApplicationController
         @shifts=Shift.all.paginate(page: params[:page]).per_page(15)
     end
 
+
     def show
     end
 
@@ -55,12 +56,14 @@ class ShiftsController < ApplicationController
 
 
     def time_in
-      @shift_today = current_user.shifts.for_dates(DateRange.new(Date.current, Date.current)).first
+      @shift_today = current_user.shifts.for_dates(DateRange.new(Date.current, Date.current)).pending.first
       if @shift_today.nil?
         flash[:notice] = "You do not have any shifts today"
         redirect_to home_path
       else
         @shift_today.update(start_time: Time.current)
+        @shift_today.update(end_time: Time.current+3.hours)
+        @shift_today.update(status: "started")
         flash[:notice] = "Your shift has started."
         redirect_to home_path
       end
@@ -73,6 +76,7 @@ class ShiftsController < ApplicationController
         redirect_to home_path
       else
         @shift_today.update(end_time: Time.current)
+        @shift_today.update(status: "finished")
         flash[:notice] = "Your shift has ended."
         redirect_to home_path
       end

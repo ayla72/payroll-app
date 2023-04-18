@@ -3,20 +3,37 @@
 <table class="striped highlight">
   <thead>
     <th>Assignment</th>
+    <th>Employee</th>
+    <th>Job</th>
     <th>Date</th>
     <th class="align_center">start_time</th>
     <th class="align_center">end_time</th>
     <th class="align_center">notes</th>
     <th class="align_center">status</th>
+    <th>edit</th>
+    <th>edit shift job</th>
   </thead>
   <% for shift in @shifts %>
     <tr class="<%= cycle('dg_list_line_odd', 'dg_list_line_even') %>">
       <td><%= shift.assignment_id %></td>
+      <td><%= shift.assignment.employee.name %></td>
+      <td><%= shift.jobs.name%></td>
       <td><%= shift.date %></td>
       <td class="align_center"><%= shift.start_time %></td>
       <td class="align_center"><%= shift.end_time %></td>
       <td class="align_center"><%= shift.notes %></td>
       <td class="align_center"><%= shift.status %></td>
+      <td><% if can? :edit, shift%>
+          <%= link_to edit_shift_path(shift) do %>
+            <i class="material-icons">edit</i>
+          <% end %>
+        <% end %>
+      </td>
+      <td>
+          <%= link_to shift_jobs_path do %>
+            <i class="material-icons">edit</i>
+          <% end %>
+      </td>
     </tr>
   <% end %>
 </table>

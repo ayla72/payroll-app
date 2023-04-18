@@ -5,13 +5,14 @@
     <th>Name</th>
     <th>Description</th>
     <th>Active?</th>
+    <th>edit</th>
   </thead>
   <% for job in @jobs %>
     <tr class="<%= cycle('dg_list_line_odd', 'dg_list_line_even') %>">
       <td><%= job.name %></td>
       <td><%= job.description %></td>
       <td><%= job.active ? "Yes" : "No" %></td>
-        <% if can? :edit, job%>
+      <td><% if can? :edit, job%>
           <%= link_to edit_job_path(job) do %>
             <i class="material-icons">edit</i>
           <% end %>

@@ -1,5 +1,14 @@
-<%= f.input :store_id, label_html: { class: 'active' } %>
-<%= f.input :employee_id, label_html: { class: 'active' } %>
-<%= f.input :pay_grade_id, label_html: { class: 'active' } %>
+<div>
+    <%= f.label :employee_id %>
+    <%= f.collection_select :employee_id, Employee.all, :id, :name, { prompt: 'Select employee' }, { required: true } %>
+</div>
+<div>
+    <%= f.label :store_id %>
+    <%= f.collection_select :store_id, Store.all, :id, :name, { prompt: 'Select store' }, { required: true } %>
+</div>
+<div>
+    <%= f.label :pay_grade_id %>
+    <%= f.collection_select :pay_grade_id, PayGrade.all, :id, :level, { prompt: 'Select pay grade' }, { required: true } %>
+</div>
 <%= f.input :start_date, label_html: { class: 'active' } %>
 <%= f.input :end_date, label_html: { class: 'active' } %>
