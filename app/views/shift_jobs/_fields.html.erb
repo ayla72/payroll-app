@@ -1,2 +1,2 @@
 <%= f.input :shift_id, label_html: { class: 'active' } %>
-<%= f.collection_select :job_id, Job.all, :id, :name, { prompt: 'Select Job' }, { required: true } %>
+<%= f.input :job_id, collection: Job.all, prompt: 'Select Job', required: true  %>

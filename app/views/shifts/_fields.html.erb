@@ -1,14 +1,18 @@
 <div>
- <%= f.input :assignment_id, collection: Employee.all.active.map { |e| [e.name, e.current_assignment&.id] }, include_blank: true %>
+    <%if current_user.manager_role?%>
+    <%= f.input :assignment_id, collection: current_user.stores.first.employees.all.active.map { |e| [e.name, e.current_assignment&.id] }, prompt: "Select Employee's Assignment" %>
+    <%else%>
+    <%= f.input :assignment_id, collection: Employee.all.active.map { |e| [e.name, e.current_assignment&.id] }, prompt: "Select Employee's Assignment" %>
+    <%end%>
 </div>
 <div>
     <%= f.input :date, label_html: { class: 'active' } %>
 </div>
 <div>
-    <%= f.input :start_time, label_html: { class: 'active' } %>
+    <%= f.input :start_time, label_html: { class: 'active' }, input_html: { type: 'time' } %>
 </div>
 <div>
-    <%= f.input :end_time, label_html: { class: 'active' } %>
+    <%= f.input :end_time, label_html: { class: 'active' },input_html: { type: 'time' } %>
 </div>
 <%= f.input :notes, label_html: { class: 'active' } %>
 <% if current_user.manager_role? %>
