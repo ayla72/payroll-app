@@ -1,5 +1,9 @@
 <h4>Active Stores owned by Cafe23</h4>
-
+<%if !current_user.employee_role?%>
+<%= link_to store_form_path do %>
+      <i class="btn">Generate Payroll For Store</i>
+<% end %>
+<%end%>
 <table class="striped highlight">
   <thead>
     <th>Name</th>

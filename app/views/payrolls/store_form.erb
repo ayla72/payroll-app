@@ -3,7 +3,7 @@
     <%if @current_user.admin_role?%>
     <div>
     <%= form.label :store_id %>
-    <%= form.collection_select :store_id, Store.all, :id, :name, { prompt: 'Select store' }, { required: true } %>
+    <%= form.collection_select :store_id, Store.active.all, :id, :name, { prompt: 'Select store' }, { required: true } %>
     </div>
     <%else%>
     <div>

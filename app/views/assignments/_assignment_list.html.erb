@@ -1,11 +1,13 @@
 <h4>Assignment</h4>
-
 <table class="striped highlight">
   <thead>
     <th>Store</th>
     <th>Employee</th>
-    <th class="align_center">start time</th>
-    <th class="align_center">end time</th>
+    <th class="align_center">Start Time</th>
+    <th class="align_center">End Time</th>
+    <% if !current_user.employee_role?%>
+    <th class="align_center">Creat Shift</th>
+    <%end%>
   </thead>
   <% for assignment in @assignments %>
     <tr class="<%= cycle('dg_list_line_odd', 'dg_list_line_even') %>">
@@ -13,6 +15,12 @@
       <td><%= assignment.employee_id %></td>
       <td class="align_center"><%= assignment.start_date %></td>
       <td class="align_center"><%= assignment.end_date %></td>
+      <td><% if !current_user.employee_role?%>
+          <%= link_to new_shift_path do %>
+            <i class="material-icons">edit</i>
+          <% end %>
+        <% end %>
+      </td>
     </tr>
   <% end %>
 </table>

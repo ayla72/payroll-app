@@ -1,4 +1,9 @@
 <h4>Active Employees at Cafe23</h4>
+<%if current_user.admin_role?%>
+<%= link_to employee_form_path do %>
+      <i class="btn">Generate Payroll For Employee</i>
+<% end %>
+<%end%>
 <table class="striped highlight">
   <thead>
     <th>Name</th>
