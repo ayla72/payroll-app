@@ -15,22 +15,21 @@
       <td><%= @shift_today.assignment.employee.name %></td>
       <td><%= @shift_today.jobs.name%></td>
       <td><%= @shift_today.date %></td>
-      <td class="align_center"><%= @shift_today.start_time %></td>
-      <td class="align_center"><%= @shift_today.end_time %></td>
+      <td class="align_center"><%= @shift_today.start_time.strftime("%H:%M") %></td>
+      <td class="align_center"><%= @shift_today.end_time.strftime("%H:%M") %></td>
       <td class="align_center"><%= @shift_today.notes %></td>
       <td class="align_center"><%= @shift_today.status %></td>
     </tr>
 </table>
 <div>
-    <h4>Time In Here</h4>
     <%= link_to time_in_path do %>
-            <i class="material-icons">edit</i>
+            <i class="btn">Time In</i>
     <% end %>
 </div>
+<br>
 <div>
-    <h4>Time Out Here</h4>
     <%= link_to time_out_path do %>
-            <i class="material-icons">edit</i>
+            <i class="btn">Time Out</i>
     <% end %>
 </div>
 <p class="supertiny"></p>
